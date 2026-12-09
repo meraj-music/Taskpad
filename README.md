@@ -1,6 +1,6 @@
 # Taskpad
 
-A one-page focus timer I made because I wanted something quicker than the usual to-do apps. Add tasks, pick a time, press start. Pomodoro mode works on one task, then breaks; Shuffle picks tasks at random so you don't have to decide. Runs in your browser, no sign-up.
+A one-page focus timer I made because I wanted something quicker than the usual to-do apps. Add tasks, pick a time, press start. Pomodoro mode works on one task, then breaks; Shuffle picks tasks at random so you don't have to decide. Runs in your browser, no sign-up. Use here: https://meraj-music.github.io/Taskpad/
 
 ## How to use it
 
@@ -36,7 +36,7 @@ It's plain HTML, CSS and JavaScript, so there's nothing to install or build. Ope
 1. Put `index.html`, `style.css` and `app.js` in the root of a repo.
 2. Go to Settings, then Pages.
 3. Choose "Deploy from a branch", pick your main branch and `/ (root)`, and save.
-4. After a minute it's live at `https://yourname.github.io/your-repo/`.
+4. After a minute it's live at `https://meraj-music.github.io/Taskpad/`.
 
 ## Files
 
