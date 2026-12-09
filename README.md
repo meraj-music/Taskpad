@@ -4,7 +4,9 @@
 
 <h1 align="center">Taskpad</h1>
 
-A one-page focus timer I made because I wanted something quicker than the usual to-do apps. Add tasks, pick a time, press start. Pomodoro mode works on one task, then breaks; Shuffle picks tasks at random so you don't have to decide. Runs in your browser, no sign-up.
+A one-page focus timer I made because I wanted something quicker than the usual to-do apps. Add tasks, pick a time, press start. Pomodoro mode works on one task, then breaks; Shuffle picks tasks at random so you don't have to decide. Runs in your browser, no sign-up. 
+
+You can also try the extension version if you'd prefer. Just download and "Load unpacked" on any Chromium-based browser.
 
 ## How to use it
 
