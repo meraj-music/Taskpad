@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskpad</title>
+<meta name="description" content="Taskpad: a tiny focus timer. Add tasks, pick a time, press start. Pomodoro or shuffle. No accounts, nothing leaves your browser.">
+<meta name="theme-color" content="#eceff4">
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+  /* Apply saved/system theme before first paint to avoid a flash. */
+  try {
+    var s = JSON.parse(localStorage.getItem('focus.v1') || '{}');
+    var d = s.dark;
+    if (d == null) d = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = d ? 'dark' : 'light';
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>taskpad</div>
+    <div class="streak" id="streak" hidden></div>
+    <div class="tools">
+      <button id="soundBtn" class="icon-btn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound (M)">
+        <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+        <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode (D)">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Timer -->
+    <section class="timer-col" aria-label="Timer">
+      <div class="seg" id="modeSeg" role="radiogroup" aria-label="Mode">
+        <button type="button" role="radio" data-mode="pomodoro" aria-checked="true" title="Work on one task, then take a break">Pomodoro</button>
+        <button type="button" role="radio" data-mode="shuffle" aria-checked="false" title="Rotate through your tasks at random">Shuffle</button>
+      </div>
+
+      <div class="dial-wrap" id="dialWrap">
+        <svg id="dial" class="dial" viewBox="0 0 200 200" tabindex="0" role="slider"
+             aria-label="Session length in minutes" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25" aria-valuetext="25 minutes">
+          <g id="ticks"></g>
+          <circle class="track" cx="100" cy="100" r="88"/>
+          <circle id="arc" class="arc" cx="100" cy="100" r="88" transform="rotate(-90 100 100)"/>
+          <circle id="knob" class="knob" r="11" cx="100" cy="12"/>
+        </svg>
+        <div class="dial-center">
+          <div class="phase-label" id="phaseLabel">Set time</div>
+          <div class="time" id="time">25:00</div>
+          <div class="cycle" id="cycle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <p class="now" id="now" aria-live="polite"></p>
+
+      <div class="chips" id="chips" role="radiogroup" aria-label="Session length">
+        <button type="button" role="radio" data-min="10" aria-checked="false">10</button>
+        <button type="button" role="radio" data-min="15" aria-checked="false">15</button>
+        <button type="button" role="radio" data-min="25" aria-checked="true">25</button>
+        <button type="button" role="radio" data-min="30" aria-checked="false">30</button>
+        <button type="button" role="radio" data-min="40" aria-checked="false">40</button>
+        <span class="chips-unit">min</span>
+      </div>
+
+      <div class="actions">
+        <button id="stopBtn" class="ghost" type="button" hidden>Stop</button>
+        <button id="primaryBtn" class="primary" type="button">Start</button>
+        <button id="nextBtn" class="ghost" type="button" hidden>Shuffle</button>
+      </div>
+
+      <p class="stats" id="stats"></p>
+      <p class="hint" aria-hidden="true"><kbd>Space</kbd> start / pause &nbsp;·&nbsp; <kbd>N</kbd> new task</p>
+    </section>
+
+    <!-- Tasks -->
+    <section class="tasks-col" aria-label="Tasks">
+      <form id="addForm" class="add" autocomplete="off">
+        <label class="sr-only" for="taskInput">New task</label>
+        <input id="taskInput" type="text" maxlength="120" placeholder="What will you focus on?" enterkeyhint="done" autocapitalize="sentences">
+        <button class="plus" type="submit" aria-label="Add task" title="Add task (Enter)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </form>
+
+      <div class="list-head" id="listHead" hidden>
+        <span id="progressText">0 of 0 done</span>
+        <button id="clearDone" class="link" type="button" hidden>Clear done</button>
+        <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+      </div>
+
+      <ul id="list" class="list" aria-label="Task list"></ul>
+      <p class="empty" id="empty">Type a task above and press Enter.<br>Add as many as you like.</p>
+    </section>
+  </main>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
