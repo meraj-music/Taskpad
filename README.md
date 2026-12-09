@@ -13,6 +13,8 @@ For the best experience, try the Chromium-based browser extension. Does have a n
 2. Pick a time with the 10, 15, 25, 30 or 40 buttons, or drag the ring (5 to 60 minutes).
 3. Press Start.
 
+Browser Extension: Extract "taskpad-extension.zip" (download from repo above) > Enable 'Developer Mode' on "chrome://extensions/" > Select 'Load Unpacked' and choose extracted folder > Save time and get sh*t done!
+
 **Pomodoro** works on the task you've selected. When the time is up you get a short break. Every fourth break is a long one.
 
 **Shuffle** picks a random task, and when the time is up it moves on to the next one. Every task gets a turn before any repeats.
