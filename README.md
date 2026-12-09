@@ -5,6 +5,8 @@
 ## Taskpad
 A one-page focus timer I made because I wanted something quicker than the usual to-do apps. Add tasks, pick a time, press start. Pomodoro mode works on one task, then breaks; Shuffle picks tasks at random so you don't have to decide. Runs in your browser, no sign-up needed: https://meraj-music.github.io/Taskpad/
 
+For the best experience, try the Chromium-based browser extension. Does have a nifty feature up its sleeve. 
+
 ## How to use it
 
 1. Type a task and press Enter. Add as many as you like. You can also paste a list, one task per line.
